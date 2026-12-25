@@ -25,7 +25,7 @@ class LoginActivity : AppCompatActivity() {
         binding = DataBindingUtil.setContentView(this, R.layout.activity_login)
         usuarioPrefs = UsuarioPrefs(this)
 
-        if (savedInstanceState == null) {
+        if (savedInstanceState == null && intent.hasCategory(Intent.CATEGORY_LAUNCHER)) {
             val inicio = SystemClock.elapsedRealtime()
             splashScreen.setKeepOnScreenCondition {
                 SystemClock.elapsedRealtime() - inicio < dursplash
@@ -54,7 +54,10 @@ class LoginActivity : AppCompatActivity() {
         val password = binding.etPassword.text.toString()
 
         if (usuarioPrefs.validar(email, password)) {
-            startActivity(Intent(this, MainActivity::class.java))
+            startActivity(
+                Intent(this, MenuActivity::class.java)
+                    .putExtra(MenuActivity.EXTRA_USUARIO, email)
+            )
             finish()
         } else {
             binding.tilPassword.error = getString(R.string.error_login)
