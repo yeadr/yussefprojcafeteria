@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group
+        android:id="@+id/grupoSecciones"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/navMenjars"
+            android:icon="@drawable/ic_comidas"
+            android:title="@string/comidas" />
+        <item
+            android:id="@+id/navBegudes"
+            android:icon="@drawable/ic_bebidas"
+            android:title="@string/bebidas" />
+        <item
+            android:id="@+id/navPostres"
+            android:icon="@drawable/ic_postres"
+            android:title="@string/postres" />
+        <item
+            android:id="@+id/navPagament"
+            android:icon="@drawable/ic_pago"
+            android:title="@string/pago" />
+        <item
+            android:id="@+id/navHistorial"
+            android:icon="@drawable/ic_historial"
+            android:title="@string/historial" />
+    </group>
+    <group android:id="@+id/grupoSesion">
+        <item
+            android:id="@+id/navSesion"
+            android:title="@string/cerrar_sesion" />
+    </group>
+</menu>
