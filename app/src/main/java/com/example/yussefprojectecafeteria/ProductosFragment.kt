@@ -10,7 +10,7 @@ import com.example.yussefprojectecafeteria.databinding.FragmentProductosBinding
 
 abstract class ProductosFragment : Fragment() {
 
-    abstract val productos: List<Producto>
+    protected abstract val viewModel: ProductosViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -18,8 +18,8 @@ abstract class ProductosFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val binding = FragmentProductosBinding.inflate(inflater, container, false)
-        binding.rvProductos.adapter = ProductoAdapter(productos) { producto ->
-            Carrito.agregar(producto)
+        binding.rvProductos.adapter = ProductoAdapter(viewModel.productos) { producto ->
+            viewModel.agregar(producto)
             Toast.makeText(
                 requireContext(),
                 getString(R.string.anadido, producto.nombre),
