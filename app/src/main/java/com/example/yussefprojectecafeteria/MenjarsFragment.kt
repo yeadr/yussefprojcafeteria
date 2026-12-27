@@ -1,5 +1,7 @@
 package com.example.yussefprojectecafeteria
 
+import androidx.fragment.app.viewModels
+
 class MenjarsFragment : ProductosFragment() {
-    override val productos = Catalogo.menjars
+    override val viewModel: MenjarsViewModel by viewModels()
 }

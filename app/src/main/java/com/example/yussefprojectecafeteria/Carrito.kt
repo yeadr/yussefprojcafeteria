@@ -1,11 +1,18 @@
 package com.example.yussefprojectecafeteria
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+
 object Carrito {
 
     private val productos = linkedMapOf<Producto, Int>()
 
+    private val _lineas = MutableLiveData<List<LineaCarrito>>(emptyList())
+    val lineas: LiveData<List<LineaCarrito>> = _lineas
+
     fun agregar(producto: Producto) {
         productos[producto] = (productos[producto] ?: 0) + 1
+        publicar()
     }
 
     fun quitar(producto: Producto) {
@@ -15,13 +22,17 @@ object Carrito {
         } else {
             productos.remove(producto)
         }
+        publicar()
     }
-
-    fun lineas(): List<LineaCarrito> = productos.map { LineaCarrito(it.key, it.value) }
 
     fun total(): Double = productos.entries.sumOf { it.key.precio * it.value }
 
     fun vaciar() {
         productos.clear()
+        publicar()
+    }
+
+    private fun publicar() {
+        _lineas.value = productos.map { LineaCarrito(it.key, it.value) }
     }
 }

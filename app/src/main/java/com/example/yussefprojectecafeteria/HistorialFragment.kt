@@ -9,15 +9,14 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
+import androidx.fragment.app.viewModels
 import com.example.yussefprojectecafeteria.databinding.FragmentHistorialBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import kotlinx.coroutines.launch
 
 class HistorialFragment : Fragment() {
 
     private lateinit var binding: FragmentHistorialBinding
-    private lateinit var dao: ComandaDao
+    private val viewModel: HistorialViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,7 +29,6 @@ class HistorialFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        dao = CafeteriaDatabase.obtener(requireContext()).comandaDao()
 
         val usuario = (requireActivity() as MenuActivity).usuario
         if (usuario == null) {
@@ -43,11 +41,9 @@ class HistorialFragment : Fragment() {
         binding.rvComandas.adapter = adapter
         binding.tvMensaje.setText(R.string.historial_vacio)
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            dao.deUsuario(usuario).collect { comandas ->
-                adapter.actualizar(comandas)
-                binding.tvMensaje.isVisible = comandas.isEmpty()
-            }
+        viewModel.comandas(usuario).observe(viewLifecycleOwner) { comandas ->
+            adapter.actualizar(comandas)
+            binding.tvMensaje.isVisible = comandas.isEmpty()
         }
     }
 
@@ -62,15 +58,12 @@ class HistorialFragment : Fragment() {
             .setView(campo)
             .setNegativeButton(R.string.cancelar, null)
             .setPositiveButton(R.string.guardar) { _, _ ->
-                val total = campo.text.toString().replace(',', '.').toDoubleOrNull()
-                if (total == null) {
+                if (!viewModel.actualizarTotal(comanda, campo.text.toString())) {
                     Toast.makeText(
                         requireContext(),
                         R.string.precio_no_valido,
                         Toast.LENGTH_SHORT
                     ).show()
-                } else {
-                    lifecycleScope.launch { dao.actualizar(comanda.copy(total = total)) }
                 }
             }
             .show()
@@ -81,7 +74,7 @@ class HistorialFragment : Fragment() {
             .setTitle(R.string.borrar_pedido)
             .setNegativeButton(R.string.cancelar, null)
             .setPositiveButton(R.string.borrar) { _, _ ->
-                lifecycleScope.launch { dao.borrar(comanda) }
+                viewModel.borrar(comanda)
             }
             .show()
     }
