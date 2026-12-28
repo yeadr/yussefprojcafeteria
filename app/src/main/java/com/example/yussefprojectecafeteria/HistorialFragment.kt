@@ -9,6 +9,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import com.example.yussefprojectecafeteria.databinding.FragmentHistorialBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -17,6 +18,7 @@ class HistorialFragment : Fragment() {
 
     private lateinit var binding: FragmentHistorialBinding
     private val viewModel: HistorialViewModel by viewModels()
+    private val sharedViewModel: SharedViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,7 +32,7 @@ class HistorialFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val usuario = (requireActivity() as MenuActivity).usuario
+        val usuario = sharedViewModel.usuario
         if (usuario == null) {
             binding.tvMensaje.setText(R.string.historial_sin_sesion)
             binding.tvMensaje.isVisible = true

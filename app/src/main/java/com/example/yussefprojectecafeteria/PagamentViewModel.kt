@@ -4,7 +4,6 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -17,20 +16,8 @@ class PagamentViewModel(application: Application) : AndroidViewModel(application
 
     private var pagando = false
 
-    val lineas: LiveData<List<LineaCarrito>> = Carrito.lineas
-    val total: LiveData<Double> = lineas.map { Carrito.total() }
-    val hayProductos: LiveData<Boolean> = lineas.map { it.isNotEmpty() }
-
     private val _estado = MutableLiveData<EstadoPago?>()
     val estado: LiveData<EstadoPago?> = _estado
-
-    fun agregar(producto: Producto) {
-        Carrito.agregar(producto)
-    }
-
-    fun quitar(producto: Producto) {
-        Carrito.quitar(producto)
-    }
 
     fun pagar(usuario: String?) {
         if (usuario == null) {

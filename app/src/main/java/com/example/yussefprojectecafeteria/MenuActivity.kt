@@ -3,6 +3,7 @@ package com.example.yussefprojectecafeteria
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
@@ -15,9 +16,7 @@ import com.example.yussefprojectecafeteria.databinding.NavHeaderBinding
 class MenuActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMenuBinding
-
-    val usuario: String?
-        get() = intent.getStringExtra(EXTRA_USUARIO)
+    private val sharedViewModel: SharedViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,10 +49,10 @@ class MenuActivity : AppCompatActivity() {
 
     private fun configurarDrawer() {
         val cabecera = NavHeaderBinding.inflate(layoutInflater, binding.navigationView, false)
-        cabecera.usuario = usuario ?: getString(R.string.invitado)
+        cabecera.usuario = sharedViewModel.usuario ?: getString(R.string.invitado)
         binding.navigationView.addHeaderView(cabecera.root)
 
-        if (usuario == null) {
+        if (sharedViewModel.usuario == null) {
             binding.navigationView.menu.findItem(R.id.navSesion).setTitle(R.string.iniciar_sesion)
         }
 
@@ -94,8 +93,8 @@ class MenuActivity : AppCompatActivity() {
     }
 
     private fun salir() {
-        if (usuario != null) {
-            Carrito.vaciar()
+        if (sharedViewModel.usuario != null) {
+            sharedViewModel.vaciarCarrito()
             startActivity(Intent(this, LoginActivity::class.java))
         }
         finish()

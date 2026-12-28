@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import com.example.yussefprojectecafeteria.databinding.FragmentPagamentBinding
 
@@ -13,6 +14,7 @@ class PagamentFragment : Fragment() {
 
     private lateinit var binding: FragmentPagamentBinding
     private val viewModel: PagamentViewModel by viewModels()
+    private val sharedViewModel: SharedViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -21,7 +23,7 @@ class PagamentFragment : Fragment() {
     ): View {
         binding = FragmentPagamentBinding.inflate(inflater, container, false)
         binding.lifecycleOwner = viewLifecycleOwner
-        binding.viewModel = viewModel
+        binding.sharedViewModel = sharedViewModel
         return binding.root
     }
 
@@ -29,15 +31,13 @@ class PagamentFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val adapter = CarritoAdapter(
-            onMas = viewModel::agregar,
-            onMenos = viewModel::quitar
+            onMas = sharedViewModel::agregar,
+            onMenos = sharedViewModel::quitar
         )
         binding.rvCarrito.adapter = adapter
-        binding.btnPagar.setOnClickListener {
-            viewModel.pagar((requireActivity() as MenuActivity).usuario)
-        }
+        binding.btnPagar.setOnClickListener { viewModel.pagar(sharedViewModel.usuario) }
 
-        viewModel.lineas.observe(viewLifecycleOwner) { adapter.actualizar(it) }
+        sharedViewModel.lineas.observe(viewLifecycleOwner) { adapter.actualizar(it) }
         viewModel.estado.observe(viewLifecycleOwner) { estado ->
             if (estado != null) {
                 viewModel.estadoMostrado()
