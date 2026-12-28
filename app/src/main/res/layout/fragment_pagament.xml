@@ -6,8 +6,8 @@
         <import type="android.view.View" />
 
         <variable
-            name="viewModel"
-            type="com.example.yussefprojectecafeteria.PagamentViewModel" />
+            name="sharedViewModel"
+            type="com.example.yussefprojectecafeteria.SharedViewModel" />
     </data>
 
     <LinearLayout
@@ -23,7 +23,7 @@
             android:gravity="center"
             android:text="@string/carrito_vacio"
             android:textSize="18sp"
-            android:visibility="@{viewModel.hayProductos ? View.GONE : View.VISIBLE}" />
+            android:visibility="@{sharedViewModel.hayProductos ? View.GONE : View.VISIBLE}" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvCarrito"
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="end"
-            android:text="@{@string/total(viewModel.total)}"
+            android:text="@{@string/total(sharedViewModel.total)}"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:enabled="@{viewModel.hayProductos}"
+            android:enabled="@{sharedViewModel.hayProductos}"
             android:text="@string/pagar" />
     </LinearLayout>
 </layout>
