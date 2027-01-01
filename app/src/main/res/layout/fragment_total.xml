@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="sharedViewModel"
+            type="com.example.yussefprojectecafeteria.SharedViewModel" />
+    </data>
+
+    <TextView
+        android:id="@+id/tvTotalActual"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/cafe_oscuro"
+        android:gravity="end"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        android:text="@{@string/total(sharedViewModel.total)}"
+        android:textColor="@color/crema"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+</layout>
