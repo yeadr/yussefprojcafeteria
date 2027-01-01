@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navMenjars">
+
+    <fragment
+        android:id="@+id/navMenjars"
+        android:name="com.example.yussefprojectecafeteria.MenjarsFragment"
+        android:label="@string/comidas" />
+
+    <fragment
+        android:id="@+id/navBegudes"
+        android:name="com.example.yussefprojectecafeteria.BegudesFragment"
+        android:label="@string/bebidas" />
+
+    <fragment
+        android:id="@+id/navPostres"
+        android:name="com.example.yussefprojectecafeteria.PostresFragment"
+        android:label="@string/postres" />
+
+    <fragment
+        android:id="@+id/navPagament"
+        android:name="com.example.yussefprojectecafeteria.PagamentFragment"
+        android:label="@string/pago" />
+
+    <fragment
+        android:id="@+id/navHistorial"
+        android:name="com.example.yussefprojectecafeteria.HistorialFragment"
+        android:label="@string/historial" />
+</navigation>
