@@ -9,13 +9,17 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.Fragment
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.ui.NavigationUI
 import com.example.yussefprojectecafeteria.databinding.ActivityMenuBinding
 import com.example.yussefprojectecafeteria.databinding.NavHeaderBinding
 
 class MenuActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMenuBinding
+    private lateinit var navController: NavController
     private val sharedViewModel: SharedViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,21 +34,29 @@ class MenuActivity : AppCompatActivity() {
             WindowInsetsCompat.CONSUMED
         }
 
+        configurarNavegacion()
         configurarDrawer()
-
-        binding.bottomNav.setOnItemSelectedListener { item ->
-            mostrar(item.itemId)
-            true
-        }
-
-        if (savedInstanceState == null) {
-            mostrar(R.id.navMenjars)
-        }
     }
 
-    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
-        super.onRestoreInstanceState(savedInstanceState)
-        marcar(binding.bottomNav.selectedItemId)
+    private fun configurarNavegacion() {
+        val navHost =
+            supportFragmentManager.findFragmentById(R.id.contenedor) as NavHostFragment
+        navController = navHost.navController
+
+        val secciones = setOf(
+            R.id.navMenjars,
+            R.id.navBegudes,
+            R.id.navPostres,
+            R.id.navPagament,
+            R.id.navHistorial
+        )
+        val configuracion = AppBarConfiguration.Builder(secciones)
+            .setOpenableLayout(binding.drawer)
+            .build()
+
+        NavigationUI.setupWithNavController(binding.toolbar, navController, configuracion)
+        NavigationUI.setupWithNavController(binding.bottomNav, navController)
+        NavigationUI.setupWithNavController(binding.navigationView, navController)
     }
 
     private fun configurarDrawer() {
@@ -56,40 +68,15 @@ class MenuActivity : AppCompatActivity() {
             binding.navigationView.menu.findItem(R.id.navSesion).setTitle(R.string.iniciar_sesion)
         }
 
-        binding.toolbar.setNavigationOnClickListener {
-            binding.drawer.openDrawer(GravityCompat.START)
-        }
-
         binding.navigationView.setNavigationItemSelectedListener { item ->
             binding.drawer.closeDrawer(GravityCompat.START)
             if (item.itemId == R.id.navSesion) {
                 salir()
+                true
             } else {
-                binding.bottomNav.selectedItemId = item.itemId
+                NavigationUI.onNavDestinationSelected(item, navController)
             }
-            true
         }
-    }
-
-    private fun mostrar(id: Int) {
-        val fragment: Fragment = when (id) {
-            R.id.navBegudes -> BegudesFragment()
-            R.id.navPostres -> PostresFragment()
-            R.id.navPagament -> PagamentFragment()
-            R.id.navHistorial -> HistorialFragment()
-            else -> MenjarsFragment()
-        }
-
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.contenedor, fragment)
-            .commit()
-
-        marcar(id)
-    }
-
-    private fun marcar(id: Int) {
-        binding.navigationView.setCheckedItem(id)
-        binding.toolbar.title = binding.bottomNav.menu.findItem(id).title
     }
 
     private fun salir() {
