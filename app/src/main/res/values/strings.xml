@@ -11,7 +11,6 @@
     <string name="ir_registro">¿No tienes cuenta? Regístrate</string>
     <string name="ir_login">¿Ya tienes cuenta? Inicia sesión</string>
     <string name="ver_menu">¿Te gustaría saber nuestras opciones sin compromiso? ¡Mira el menú antes de registrarte o iniciar sesión!</string>
-    <string name="menu">Menú</string>
     <string name="error_nombre">Escribe tu nombre</string>
     <string name="error_email">Correo no válido</string>
     <string name="error_email_existe">Este correo ya está registrado</string>
@@ -25,7 +24,6 @@
     <string name="pago">Pago</string>
     <string name="historial">Historial</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
-    <string name="abrir_menu">Abrir menú</string>
     <string name="invitado">Invitado</string>
     <string name="anadir">Añadir</string>
     <string name="anadido">%1$s añadido</string>
